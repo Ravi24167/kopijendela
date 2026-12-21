@@ -1,26 +1,66 @@
 
 const CONFIG = {
-  whatsapp: "6283851153359",        // format internasional, tanpa + atau 0 di depan
-  instagram: "kopijendelaa",          // username tanpa @
-  email: "https://ini-guee.vercel.app/",
+  whatsapp: "6283851153359",
+  instagram: "kopijendelaa",
+  email: "nisekoiasta@gmail.com",
   waGreeting: "Halo Kopi Jendela, saya mau pesan."
 };
 
 const MENU = [
-  { name: "Kopi Supriadi", cat: "Coffee", price: 1500000, color: "#C99A6B", desc: "Espresso, susu segar, dan gula aren. Manis pas, cocok buat teman begadang." },
-  { name: "sussi jepang khas blitar", cat: "Coffee", price: 17000, color: "#A8764B", desc: "Latte creamy dengan gula aren yang wangi dan legit." },
-  { name: "Es Americano", cat: "Coffee", price: 12000, color: "#4A2C1A", desc: "Espresso dan air es. Simpel, segar, dan bikin melek." },
-  { name: "Caramel Macchiato", cat: "Coffee", price: 18000, color: "#B98255", desc: "Susu, espresso, dan saus karamel di atasnya." },
-  { name: "Cokelat Jendela", cat: "Non-Coffee", price: 15000, color: "#5E3A28", desc: "Cokelat pekat dan susu dingin. Untuk yang belum mau kopi." },
-  { name: "Matcha Latte", cat: "Non-Coffee", price: 17000, color: "#8BA968", desc: "Matcha lembut dengan susu, tidak terlalu pahit." },
-  { name: "Teh Lemon", cat: "Non-Coffee", price: 10000, color: "#E3B94F", desc: "Teh dingin dengan perasan lemon. Ringan dan segar." }
+  {
+    name: "Es Kopi Susu Jendela",
+    cat: "Coffee",
+    price: 15000,
+    color: "#C99A6B",
+    desc: "Perpaduan espresso, susu segar, dan gula aren. Manisnya pas untuk menemani aktivitas."
+  },
+  {
+    name: "Cafe Latte",
+    cat: "Coffee",
+    price: 17000,
+    color: "#A8764B",
+    desc: "Espresso dengan susu creamy, lembut dan cocok dinikmati kapan saja."
+  },
+  {
+    name: "Es Americano",
+    cat: "Coffee",
+    price: 12000,
+    color: "#4A2C1A",
+    desc: "Espresso dan air es. Simpel, segar, dan bikin melek."
+  },
+  {
+    name: "Caramel Macchiato",
+    cat: "Coffee",
+    price: 18000,
+    color: "#B98255",
+    desc: "Susu, espresso, dan saus karamel di atasnya."
+  },
+  {
+    name: "Cokelat Jendela",
+    cat: "Non-Coffee",
+    price: 15000,
+    color: "#5E3A28",
+    desc: "Cokelat pekat dan susu dingin. Untuk yang belum mau kopi."
+  },
+  {
+    name: "Matcha Latte",
+    cat: "Non-Coffee",
+    price: 17000,
+    color: "#8BA968",
+    desc: "Matcha lembut dengan susu, tidak terlalu pahit."
+  },
+  {
+    name: "Teh Lemon",
+    cat: "Non-Coffee",
+    price: 10000,
+    color: "#E3B94F",
+    desc: "Teh dingin dengan perasan lemon. Ringan dan segar."
+  }
 ];
 
-/* =========================================================
-   Kode di bawah ini tidak perlu diubah
-   ========================================================= */
 const waUrl = (text) =>
   `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text || CONFIG.waGreeting)}`;
+
 const rupiah = (n) => "Rp" + n.toLocaleString("id-ID");
 
 function cupSvg(color) {
@@ -38,13 +78,20 @@ document.querySelectorAll("[data-wa]").forEach((a) => {
   a.target = "_blank";
   a.rel = "noopener noreferrer";
 });
+
 document.querySelectorAll("[data-ig]").forEach((a) => {
   a.href = `https://www.instagram.com/${CONFIG.instagram}/`;
 });
+
 document.querySelectorAll("[data-mail]").forEach((a) => {
   a.href = `mailto:${CONFIG.email}`;
 });
-const setText = (sel, text) => document.querySelectorAll(sel).forEach((el) => (el.textContent = text));
+
+const setText = (sel, text) =>
+  document.querySelectorAll(sel).forEach((el) => {
+    el.textContent = text;
+  });
+
 setText("[data-wa-label]", "+" + CONFIG.whatsapp);
 setText("[data-ig-label]", "@" + CONFIG.instagram);
 setText("[data-mail-label]", CONFIG.email);
@@ -52,8 +99,12 @@ setText("#year", new Date().getFullYear());
 
 /* Menu */
 const grid = document.getElementById("menuGrid");
+
 function renderMenu(cat) {
-  const items = cat === "all" ? MENU : MENU.filter((m) => m.cat === cat);
+  const items = cat === "all"
+    ? MENU
+    : MENU.filter((m) => m.cat === cat);
+
   grid.innerHTML = items.map((m) => `
     <article class="card">
       <div class="card__pane">${cupSvg(m.color)}</div>
@@ -62,10 +113,15 @@ function renderMenu(cat) {
       <p>${m.desc}</p>
       <div class="card__foot">
         <span class="price">${rupiah(m.price)}</span>
-        <a class="btn btn--sm" href="${waUrl(`Halo Kopi Jendela, saya mau pesan ${m.name} (${rupiah(m.price)}).`)}" target="_blank" rel="noopener noreferrer">Pesan</a>
+        <a class="btn btn--sm"
+          href="${waUrl(`Halo Kopi Jendela, saya mau pesan ${m.name} (${rupiah(m.price)}).`)}"
+          target="_blank"
+          rel="noopener noreferrer">Pesan</a>
       </div>
-    </article>`).join("");
+    </article>
+  `).join("");
 }
+
 renderMenu("all");
 
 document.querySelectorAll(".tab").forEach((tab) => {
@@ -74,8 +130,10 @@ document.querySelectorAll(".tab").forEach((tab) => {
       t.classList.remove("is-active");
       t.setAttribute("aria-selected", "false");
     });
+
     tab.classList.add("is-active");
     tab.setAttribute("aria-selected", "true");
+
     renderMenu(tab.dataset.cat);
   });
 });
@@ -83,29 +141,51 @@ document.querySelectorAll(".tab").forEach((tab) => {
 /* Navbar mobile */
 const burger = document.getElementById("burger");
 const menuNav = document.getElementById("menuNav");
+
 function setMenu(open) {
   menuNav.classList.toggle("is-open", open);
   burger.setAttribute("aria-expanded", String(open));
   burger.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
 }
-burger.addEventListener("click", () => setMenu(!menuNav.classList.contains("is-open")));
-menuNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
-/* Garis bawah navbar saat di-scroll */
+burger.addEventListener("click", () => {
+  setMenu(!menuNav.classList.contains("is-open"));
+});
+
+menuNav.querySelectorAll("a").forEach((a) => {
+  a.addEventListener("click", () => setMenu(false));
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") setMenu(false);
+});
+
+/* Navbar saat scroll */
 const nav = document.getElementById("nav");
-const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 8);
+
+const onScroll = () => {
+  nav.classList.toggle("is-scrolled", window.scrollY > 8);
+};
+
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-/* Animasi masuk ringan untuk langkah pesan & kontak */
-const revealEls = document.querySelectorAll(".steps li, .contact__list li");
+/* Animasi masuk */
+const revealEls = document.querySelectorAll(
+  ".steps li, .contact__list li"
+);
+
 if ("IntersectionObserver" in window) {
   revealEls.forEach((el) => el.classList.add("reveal"));
+
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      if (e.isIntersecting) {
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
+      }
     });
   }, { threshold: 0.15 });
+
   revealEls.forEach((el) => io.observe(el));
 }
